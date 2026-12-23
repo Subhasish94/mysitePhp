@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Horizontal CMS Diagram</title>
+<style>
+    body { font-family: Arial; background:#f5f5f5; padding:20px; }
+
+    .container {
+        display:flex;
+        gap:30px;
+        align-items:flex-start;
+    }
+
+    .block {
+        background:#fff; width:260px; padding:15px;
+        border-radius:8px; box-shadow:0 0 10px rgba(0,0,0,0.1);
+        border-top:6px solid #2196F3;
+    }
+    .block h3 { margin:0 0 10px; color:#2196F3; }
+
+    .arrow {
+        font-size:40px;
+        margin-top:60px;
+    }
+
+    .field-table {
+        width:100%; font-size:13px;
+        border-collapse:collapse;
+    }
+    .field-table td {
+        padding:4px; border-bottom:1px solid #ddd;
+    }
+    .label { font-weight:bold; width:100px; }
+</style>
+</head>
+<body>
+
+<h2>CMS Horizontal Flowchart (Route → Page → Sections → Fields)</h2>
+
+<div class="container">
+
+    <!-- ROUTES -->
+    <div class="block" style="border-color:#2196F3">
+        <h3>Route</h3>
+        <table class="field-table">
+            <tr><td class="label">URL</td><td>/contact</td></tr>
+            <tr><td class="label">Method</td><td>GET / POST</td></tr>
+            <tr><td class="label">Page ID</td><td>2</td></tr>
+        </table>
+    </div>
+
+    <div class="arrow" style="color:#2196F3;">➡</div>
+
+    <!-- PAGE -->
+    <div class="block" style="border-color:#4CAF50">
+        <h3>Page: Contact</h3>
+        <table class="field-table">
+            <tr><td class="label">Slug</td><td>contact</td></tr>
+            <tr><td class="label">Template</td><td>contact</td></tr>
+        </table>
+    </div>
+
+    <div class="arrow" style="color:#4CAF50;">➡</div>
+
+    <!-- SECTIONS -->
+    <div class="block" style="border-color:#FF9800">
+        <h3>Sections</h3>
+        <table class="field-table">
+            <tr><td class="label">1</td><td>Hero</td></tr>
+            <tr><td class="label">2</td><td>Form + Map</td></tr>
+            <tr><td class="label">3</td><td>Gallery</td></tr>
+        </table>
+    </div>
+
+    <div class="arrow" style="color:#FF9800;">➡</div>
+
+    <!-- FIELDS -->
+    <div class="block" style="border-color:#9C27B0">
+        <h3>Fields</h3>
+        <table class="field-table">
+            <tr><td class="label">Hero Title</td><td>Text</td></tr>
+            <tr><td class="label">Hero Image</td><td>Image</td></tr>
+            <tr><td class="label">Form Fields</td><td>JSON</td></tr>
+            <tr><td class="label">Map Embed</td><td>URL</td></tr>
+            <tr><td class="label">Gallery Images</td><td>Array</td></tr>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

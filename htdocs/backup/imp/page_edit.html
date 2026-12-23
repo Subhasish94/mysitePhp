@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Edit Page - CMS</title>
+<style>
+  body { font-family: Arial; padding: 20px; }
+  label { display: block; margin-top: 10px; font-weight: bold; }
+  input[type="text"], select { width: 100%; padding: 6px; margin-top: 5px; }
+  button { margin-top: 10px; padding: 6px 12px; }
+  .section-list { margin-top: 20px; }
+  .section-item { background: #2196F3; color: white; padding: 8px; margin: 5px 0; border-radius: 4px; }
+  a.button { background: #FF9800; color: white; padding: 4px 8px; text-decoration: none; border-radius: 3px; margin-left: 10px; }
+</style>
+</head>
+<body>
+<h2>Edit Page - Home</h2>
+
+<form>
+  <label>Page ID</label>
+  <input type="text" value="1" readonly>
+  <label>Title</label>
+  <input type="text" value="Home">
+  <label>Slug</label>
+  <input type="text" value="home">
+  <label>Template</label>
+  <select>
+    <option>Main</option>
+    <option>Landing</option>
+  </select>
+  <button type="submit">Save Page</button>
+</form>
+
+<div class="section-list">
+  <h3>Sections</h3>
+  <div class="section-item">
+    Hero Section
+    <a class="button" href="section_edit.html?id=1">Edit</a>
+  </div>
+  <div class="section-item">
+    Gallery Section
+    <a class="button" href="section_edit.html?id=2">Edit</a>
+  </div>
+  <button onclick="alert('Add Section clicked')">Add Section</button>
+</div>
+</body>
+</html>

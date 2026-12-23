@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dynamic Fields CMS UI</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Inter", Arial, sans-serif;
+            background: #f3f4f6;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            margin-bottom: 25px;
+            max-width: 900px;
+        }
+
+        h2 {
+            margin-top: 0;
+            font-size: 24px;
+        }
+
+        .section-box {
+            background: #f9fafb;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .field-box {
+            background: #eef6ff;
+            padding: 12px;
+            margin-top: 10px;
+            border-left: 4px solid #2563eb;
+            border-radius: 4px;
+            position: relative;
+        }
+
+        .input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        .btn {
+            padding: 8px 12px;
+            background: #2563eb;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        .btn:hover {
+            background: #1e40af;
+        }
+
+        .delete-btn {
+            background: #ef4444;
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            color: white;
+            font-size: 12px;
+        }
+
+        .delete-btn:hover {
+            background: #b91c1c;
+        }
+
+        label {
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1>CMS – Dynamic Field Builder</h1>
+
+    <div class="card">
+        <h2>Section: Contact Form + Map</h2>
+
+        <!-- Field Container -->
+        <div id="fields-container"></div>
+
+        <!-- Add Field Button -->
+        <button class="btn" onclick="addField()">+ Add New Field</button>
+    </div>
+
+    <script>
+        let fieldCount = 0;
+
+        // ADD NEW FIELD
+        function addField() {
+            fieldCount++;
+
+            let container = document.createElement("div");
+            container.className = "field-box";
+            container.id = "field_" + fieldCount;
+
+            container.innerHTML = `
+        <div class="delete-btn" onclick="removeField('${container.id}')">Delete</div>
+        
+        <label>Field Name</label>
+        <input class="input" placeholder="e.g., headline, image1, map_url">
+
+        <label>Field Type</label>
+        <select class="input" onchange="renderFieldInput(this, '${container.id}')">
+            <option value="text">Text</option>
+            <option value="image">Image</option>
+            <option value="richtext">Rich Text</option>
+            <option value="map">Map Embed</option>
+            <option value="form">Form Fields (JSON)</option>
+            <option value="gallery">Gallery Images (Multiple)</option>
+        </select>
+
+        <div id="input-area-${container.id}"></div>
+    `;
+
+            document.getElementById("fields-container").appendChild(container);
+        }
+
+        // REMOVE FIELD
+        function removeField(id) {
+            document.getElementById(id).remove();
+        }
+
+        // RENDER INPUT BASED ON TYPE
+        function renderFieldInput(select, containerId) {
+            const area = document.getElementById("input-area-" + containerId);
+            const type = select.value;
+            if (type === "text") {
+                area.innerHTML = `<input class="input" placeholder="Text value">`;
+            }
+            if (type === "image") {
+                area.innerHTML = `<input class="input" placeholder="/uploads/image.jpg">`;
+            }
+            if (type === "richtext") {
+                area.innerHTML = `
+            <textarea class="input" rows="5" placeholder="Rich text content"></textarea>`;
+            }
+            if (type === "map") {
+                area.innerHTML = `<textarea class="input" rows="3" placeholder="Paste Google Maps iframe/embed here"></textarea>`;
+            }
+            if (type === "form") {
+                area.innerHTML = `
+            <textarea class="input" rows="3" placeholder='["name","email","message"] (JSON)'></textarea> `;
+            }
+            if (type === "gallery") {
+                area.innerHTML = `
+            <textarea class="input" rows="3" placeholder='["img1.jpg","img2.jpg"] (Array of images)'></textarea> `;
+            }
+        }
+    </script>
+
+</body>
+
+</html>

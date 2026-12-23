@@ -1,0 +1,23 @@
+RewriteEngine On
+RewriteBase /durgachandi/
+
+# 1. Redirect direct login.php to clean URL /login
+RewriteCond %{THE_REQUEST} /login\.php [NC]
+RewriteRule ^login\.php$ login [R=301,L]
+
+# 2. Route clean URL /login to login.php
+RewriteRule ^login/?$ login.php [L,QSA]
+
+# 3. Redirect index.php to root
+RewriteCond %{THE_REQUEST} \s/index\.php[\s?] [NC]
+RewriteRule ^index\.php$ /durgachandi/ [R=301,L]
+
+# 4. Block direct .php access in pages folder
+RewriteRule ^pages/(.*)\.php$ /durgachandi/$1 [R=301,L]
+
+# 5. Route all other requests to index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)$ index.php?slug=$1 [L,QSA]
+# 6. Custom 404 page
+ErrorDocument 404 /durgachandi/404.php

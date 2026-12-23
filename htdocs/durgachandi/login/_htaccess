@@ -1,0 +1,16 @@
+RewriteEngine On
+RewriteBase /durgachandi/login/
+
+# remove index.php from login URL
+RewriteCond %{THE_REQUEST} \s/index\.php[\s?] [NC]
+RewriteRule ^index\.php$ /durgachandi/login/ [R=301,L]
+
+# block direct PHP access except index.php and login/logout
+<FilesMatch "^(dashboard|add_page|profile|settings)\.php$">
+    Require all denied
+</FilesMatch>
+
+# route all other requests to index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)$ index.php?page=$1 [L,QSA]

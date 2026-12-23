@@ -1,0 +1,50 @@
+
+
+
+member-system/
+│
+├── index.php                 → সদস্য ফর্ম (data entry)
+├── view.php                  → সমস্ত এন্ট্রি দেখা যাবে
+├── save.php                  → ডেটা MySQL + Google Sheet এ সংরক্ষণ করবে
+├── config/
+│   ├── db.php                → ডেটাবেজ কানেকশন
+│   └── credentials.json      → Google API credentials (Service Account)
+├── vendor/                   → Composer dependencies (Google API client)
+└── composer.json
+
+
+
+Website for subhasishkarmakar.page.gd
+
+password: Qxs5q0vmVV;
+
+
+
+username === if0_40370551
+password===== Qxs5q0vmVV
+
+*********************************************************
+FTP Details for if0_40370551
+FTP Username
+if0_40370551 
+FTP Password
+Qxs5q0vmVV  
+FTP Hostname
+ftpupload.net
+FTP Port (optional)
+21
+*********************************************************
+
+
+🔹 Connection Details
+
+| Field          | Value                     |
+| -------------- | ------------------------- |
+| MySQL Hostname | `sql301.infinityfree.com` |
+| Username       | `if0_40370551`            |
+| Password       | `Qxs5q0vmVV`              |
+| Database Name  | `if0_40370551_XXX`        |
+| Port           | 3306 (optional)           |
+
+
+

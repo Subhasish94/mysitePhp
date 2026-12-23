@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive CMS Diagram Explorer</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        margin: 20px;
+    }
+    h2 {
+        color: #333;
+    }
+    .collapsible {
+        background-color: #4CAF50;
+        color: white;
+        cursor: pointer;
+        padding: 12px;
+        width: 100%;
+        border: none;
+        text-align: left;
+        outline: none;
+        font-size: 16px;
+        border-radius: 4px;
+        margin-top: 10px;
+    }
+    .active, .collapsible:hover {
+        background-color: #45a049;
+    }
+    .content {
+        padding: 0 18px;
+        display: none;
+        overflow: hidden;
+        background-color: #fff;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        margin-bottom: 10px;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 10px 0;
+    }
+    th, td {
+        border: 1px solid #999;
+        padding: 8px;
+        text-align: left;
+    }
+    th {
+        background-color: #eee;
+    }
+</style>
+</head>
+<body>
+
+<h2>Interactive CMS Diagram Explorer</h2>
+
+<!-- Page 1 -->
+<button type="button" class="collapsible">Page: Home (Table: pages)</button>
+<div class="content">
+    <table>
+        <tr><th>Field</th><th>Description</th></tr>
+        <tr><td>id (PK)</td><td>Primary Key</td></tr>
+        <tr><td>title</td><td>Home Page</td></tr>
+        <tr><td>slug</td><td>home</td></tr>
+        <tr><td>template</td><td>Main template</td></tr>
+    </table>
+
+    <!-- Section: Hero -->
+    <button type="button" class="collapsible">Section: Hero (Table: sections)</button>
+    <div class="content">
+        <table>
+            <tr><th>Field</th><th>Description</th></tr>
+            <tr><td>id (PK)</td><td>101</td></tr>
+            <tr><td>page_id (FK)</td><td>1</td></tr>
+            <tr><td>section_type</td><td>Hero</td></tr>
+            <tr><td>position/order</td><td>1</td></tr>
+        </table>
+
+        <!-- Field: Headline -->
+        <button type="button" class="collapsible">Field: Headline (Table: fields)</button>
+        <div class="content">
+            <table>
+                <tr><th>Field</th><th>Description</th></tr>
+                <tr><td>id (PK)</td><td>1001</td></tr>
+                <tr><td>section_id (FK)</td><td>101</td></tr>
+                <tr><td>field_type</td><td>Text</td></tr>
+                <tr><td>field_name</td><td>Headline</td></tr>
+                <tr><td>field_value</td><td>Welcome Home!</td></tr>
+                <tr><td>is_required</td><td>True</td></tr>
+            </table>
+        </div>
+
+        <!-- Field: Hero Image -->
+        <button type="button" class="collapsible">Field: Hero Image (Table: fields)</button>
+        <div class="content">
+            <table>
+                <tr><th>Field</th><th>Description</th></tr>
+                <tr><td>id (PK)</td><td>1002</td></tr>
+                <tr><td>section_id (FK)</td><td>101</td></tr>
+                <tr><td>field_type</td><td>Image</td></tr>
+                <tr><td>field_name</td><td>Hero Image</td></tr>
+                <tr><td>field_value</td><td>hero.jpg</td></tr>
+                <tr><td>is_required</td><td>True</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- Section: Gallery -->
+    <button type="button" class="collapsible">Section: Gallery (Table: sections)</button>
+    <div class="content">
+        <table>
+            <tr><th>Field</th><th>Description</th></tr>
+            <tr><td>id (PK)</td><td>102</td></tr>
+            <tr><td>page_id (FK)</td><td>1</td></tr>
+            <tr><td>section_type</td><td>Gallery</td></tr>
+            <tr><td>position/order</td><td>2</td></tr>
+        </table>
+
+        <!-- Field: Gallery Image 1 -->
+        <button type="button" class="collapsible">Field: Gallery Image 1 (Table: fields)</button>
+        <div class="content">
+            <table>
+                <tr><th>Field</th><th>Description</th></tr>
+                <tr><td>id (PK)</td><td>1003</td></tr>
+                <tr><td>section_id (FK)</td><td>102</td></tr>
+                <tr><td>field_type</td><td>Image</td></tr>
+                <tr><td>field_name</td><td>Gallery Image 1</td></tr>
+                <tr><td>field_value</td><td>img1.jpg</td></tr>
+                <tr><td>is_required</td><td>False</td></tr>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<!-- Page 2 -->
+<button type="button" class="collapsible">Page: About Us (Table: pages)</button>
+<div class="content">
+    <table>
+        <tr><th>Field</th><th>Description</th></tr>
+        <tr><td>id (PK)</td><td>2</td></tr>
+        <tr><td>title</td><td>About Us</td></tr>
+        <tr><td>slug</td><td>about</td></tr>
+        <tr><td>template</td><td>About template</td></tr>
+    </table>
+
+    <!-- Section: Team -->
+    <button type="button" class="collapsible">Section: Team (Table: sections)</button>
+    <div class="content">
+        <table>
+            <tr><th>Field</th><th>Description</th></tr>
+            <tr><td>id (PK)</td><td>201</td></tr>
+            <tr><td>page_id (FK)</td><td>2</td></tr>
+            <tr><td>section_type</td><td>Team</td></tr>
+            <tr><td>position/order</td><td>1</td></tr>
+        </table>
+
+        <!-- Field: Member Name -->
+        <button type="button" class="collapsible">Field: Member Name (Table: fields)</button>
+        <div class="content">
+            <table>
+                <tr><th>Field</th><th>Description</th></tr>
+                <tr><td>id (PK)</td><td>2001</td></tr>
+                <tr><td>section_id (FK)</td><td>201</td></tr>
+                <tr><td>field_type</td><td>Text</td></tr>
+                <tr><td>field_name</td><td>Name</td></tr>
+                <tr><td>field_value</td><td>John Doe</td></tr>
+                <tr><td>is_required</td><td>True</td></tr>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const coll = document.getElementsByClassName("collapsible");
+    for (let i = 0; i < coll.length; i++) {
+        coll[i].addEventListener("click", function() {
+            this.classList.toggle("active");
+            const content = this.nextElementSibling;
+            if (content.style.display === "block") {
+                content.style.display = "none";
+            } else {
+                content.style.display = "block";
+            }
+        });
+    }
+</script>
+
+</body>
+</html>

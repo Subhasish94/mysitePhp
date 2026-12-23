@@ -1,0 +1,22 @@
+htdocs/
+│
+├── durgachandi/                     # Main project folder
+│   ├── index.php                    # Main page of durgachandi
+│   ├── db.php                       # Database connection file
+│   ├── login/                       # Login system folder
+│   │   ├── index.php                # Login Page
+│   │   ├── dashboard.php            # Dashboard Page
+│   │   ├── add_member.php           # Superuser can add member
+│   │   ├── logout.php               # Logout Page
+│   │   └── style.css                # Optional: Login/Dashboard CSS
+│
+├── css/                             # Optional global styles
+│   └── style.css
+│
+├── js/                              # Optional JS files
+│   └── script.js
+│
+├── images/                           # Optional images
+│
+└── 404.html                          # Optional custom 404 Page
+

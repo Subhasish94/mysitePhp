@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Project - Portfolio CMS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="d-flex flex-column">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>P-CMS</h3>
+        </div>
+        <ul class="sidebar-nav list-unstyled">
+            <li><a href="dashboard.html" class="menu-item"><i class="fas fa-tachometer-alt fa-fw"></i><span>Dashboard</span></a></li>
+            <li>
+                <a href="#contentSubmenu" data-bs-toggle="collapse" class="menu-item" aria-expanded="true">
+                    <i class="fas fa-pencil-ruler fa-fw"></i>
+                    <span>Content Mgmt <i class="fas fa-chevron-down submenu-icon float-end"></i></span>
+                </a>
+                <ul class="collapse list-unstyled submenu show" id="contentSubmenu">
+                    <li><a href="projects.html" class="menu-item active"><i class="far fa-circle fa-fw me-2"></i> <span>Projects</span></a></li>
+                    <li><a href="add-project.html" class="menu-item active sub-active"><i class="fas fa-plus fa-fw me-2"></i> <span>Add New</span></a></li>
+                    <li><a href="#" class="menu-item"><i class="far fa-circle fa-fw me-2"></i> <span>Skills</span></a></li>
+                </ul>
+            </li>
+            <li><a href="media.html" class="menu-item"><i class="fas fa-images fa-fw"></i><span>Media Library</span></a></li>
+            <li><a href="messages.html" class="menu-item"><i class="fas fa-envelope fa-fw"></i><span>Messages</span></a></li>
+            <li><a href="settings.html" class="menu-item"><i class="fas fa-user-cog fa-fw"></i><span>Website Settings</span></a></li>
+        </ul>
+    </aside>
+
+    <main class="main-container d-flex flex-column flex-grow-1" id="main-container">
+        
+        <nav class="navbar custom-navbar">
+            <button class="toggle-btn" id="sidebar-toggle"><i class="fas fa-bars"></i></button>
+            <div class="dropdown profile-dropdown-container">
+                <a href="#" class="profile-btn dropdown-toggle" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                    <img src="https://via.placeholder.com/35/00ffff/1a1a1a?text=A" alt="Admin" class="profile-img">
+                    <span class="d-none d-sm-inline">Admin User</span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-dark profile-menu" aria-labelledby="profileDropdown">
+                    <li><a class="dropdown-item" href="#"><i class="fas fa-user-circle fa-fw me-2"></i> Personal Info</a></li>
+                    <li class="dropend">
+                        <a class="dropdown-item dropdown-toggle" href="#" id="securityDropdown" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-shield-alt fa-fw me-2"></i> Security</a>
+                        <ul class="dropdown-menu dropdown-menu-dark profile-menu" aria-labelledby="securityDropdown">
+                            <li><a class="dropdown-item" href="#">Change Password</a></li>
+                            <li><a class="dropdown-item" href="#">View Logins</a></li>
+                        </ul>
+                    </li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="#"><i class="fas fa-sign-out-alt fa-fw me-2"></i> Logout</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="container-fluid flex-grow-1 p-4">
+            <h1 class="mb-4"><i class="fas fa-plus-circle text-primary me-2"></i> Create New Project</h1>
+            
+            <div class="card custom-card">
+                <div class="card-header custom-card-header">
+                    Project Details
+                </div>
+                <div class="card-body">
+                    <form>
+                        <div class="row">
+                            <div class="col-lg-8">
+                                <div class="mb-3">
+                                    <label for="projectTitle" class="form-label text-cyan">Project Title</label>
+                                    <input type="text" class="form-control" id="projectTitle" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="projectSlug" class="form-label text-cyan">URL Slug (e.g., my-awesome-project)</label>
+                                    <input type="text" class="form-control" id="projectSlug">
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="shortDescription" class="form-label text-cyan">Short Summary (for listing pages)</label>
+                                    <textarea class="form-control" id="shortDescription" rows="2" maxlength="255"></textarea>
+                                    <small class="text-white">Max 255 characters.</small>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="projectContent" class="form-label text-cyan">Full Project Description / Case Study</label>
+                                    <textarea class="form-control" id="projectContent" rows="10" placeholder="Describe the problem, your solution, and the technologies used in detail..."></textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="col-lg-4">
+                                
+                                <div class="card custom-card mb-3">
+                                    <div class="card-header custom-card-header">Publish Status</div>
+                                    <div class="card-body">
+                                        <div class="mb-3">
+                                            <label for="projectStatus" class="form-label text-cyan">Status</label>
+                                            <select class="form-select" id="projectStatus">
+                                                <option value="draft" selected>Draft</option>
+                                                <option value="review">Pending Review</option>
+                                                <option value="published">Published</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="publishDate" class="form-label text-cyan">Publish Date (Optional)</label>
+                                            <input type="date" class="form-control" id="publishDate">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="card custom-card mb-3">
+                                    <div class="card-header custom-card-header">Taxonomy & Links</div>
+                                    <div class="card-body">
+                                        <div class="mb-3">
+                                            <label for="projectCategory" class="form-label text-cyan">Category</label>
+                                            <select class="form-select" id="projectCategory">
+                                                <option>Web Development</option>
+                                                <option>UX/UI Design</option>
+                                                <option>Mobile Apps</option>
+                                                <option>Backend Systems</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="liveUrl" class="form-label text-cyan">Live URL</label>
+                                            <input type="url" class="form-control" id="liveUrl" placeholder="https://live.example.com">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="repoUrl" class="form-label text-cyan">Repository URL (GitHub, etc.)</label>
+                                            <input type="url" class="form-control" id="repoUrl" placeholder="https://github.com/user/project">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card custom-card mb-3">
+                                    <div class="card-header custom-card-header">Featured Image</div>
+                                    <div class="card-body">
+                                        <button type="button" class="btn btn-sm btn-outline-primary w-100" onclick="showCustomAlert('Media Selector', 'Simulating media selection popup...')">
+                                            <i class="fas fa-image me-2"></i> Select From Library
+                                        </button>
+                                        <small class="d-block text-white mt-2">Recommended size: 1200x800px</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 border-top pt-3">
+                            <button type="submit" class="btn btn-success me-2"><i class="fas fa-rocket me-2"></i> Publish Project</button>
+                            <button type="button" class="btn btn-warning me-2"><i class="fas fa-save me-2"></i> Save Draft</button>
+                            <button type="button" class="btn btn-outline-light" onclick="window.history.back()"><i class="fas fa-arrow-left me-2"></i> Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer mt-auto">
+            &copy; 2025 Portfolio CMS. Developed with <span class="text-primary">PHP & Love</span>.
+        </footer>
+    </main>
+
+    <div class="modal fade" id="customAlertModal" tabindex="-1" aria-labelledby="customAlertTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content custom-modal-content">
+                <div class="modal-header custom-modal-header">
+                    <h5 class="modal-title custom-modal-title" id="customAlertTitle">Alert</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="customAlertBody">
+                    This is the custom alert message body.
+                </div>
+                <div class="modal-footer custom-modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

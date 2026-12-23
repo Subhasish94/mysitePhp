@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages - Portfolio CMS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .unread {
+            font-weight: bold;
+            background-color: rgba(0, 255, 255, 0.05);
+            /* Very slight background glow for unread */
+        }
+    </style>
+</head>
+
+<body class="d-flex flex-column">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>P-CMS</h3>
+        </div>
+        <ul class="sidebar-nav list-unstyled">
+            <li><a href="dashboard.html" class="menu-item"><i
+                        class="fas fa-tachometer-alt fa-fw"></i><span>Dashboard</span></a></li>
+            <li>
+                <a href="#contentSubmenu" data-bs-toggle="collapse" class="menu-item collapsed" aria-expanded="false">
+                    <i class="fas fa-pencil-ruler fa-fw"></i>
+                    <span>Content Mgmt <i class="fas fa-chevron-down submenu-icon float-end"></i></span>
+                </a>
+                <ul class="collapse list-unstyled submenu" id="contentSubmenu">
+                    <li><a href="projects.html" class="menu-item"><i class="far fa-circle fa-fw me-2"></i>
+                            <span>Projects</span></a></li>
+                    <li><a href="#" class="menu-item"><i class="far fa-circle fa-fw me-2"></i> <span>Skills</span></a>
+                    </li>
+                </ul>
+            </li>
+            <li><a href="media.html" class="menu-item"><i class="fas fa-images fa-fw"></i><span>Media Library</span></a>
+            </li>
+            <li><a href="messages.html" class="menu-item active"><i
+                        class="fas fa-envelope fa-fw"></i><span>Messages</span></a></li>
+            <li><a href="settings.html" class="menu-item"><i class="fas fa-user-cog fa-fw"></i><span>Website
+                        Settings</span></a></li>
+        </ul>
+    </aside>
+
+    <main class="main-container d-flex flex-column flex-grow-1" id="main-container">
+
+        <nav class="navbar custom-navbar">
+            <button class="toggle-btn" id="sidebar-toggle"><i class="fas fa-bars"></i></button>
+            <div class="dropdown profile-dropdown-container">
+                <a href="#" class="profile-btn dropdown-toggle" id="profileDropdown" data-bs-toggle="dropdown"
+                    aria-expanded="false">
+                    <img src="https://via.placeholder.com/35/00ffff/1a1a1a?text=A" alt="Admin" class="profile-img">
+                    <span class="d-none d-sm-inline">Admin User</span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-dark profile-menu" aria-labelledby="profileDropdown">
+                    <li><a class="dropdown-item" href="#"><i class="fas fa-user-circle fa-fw me-2"></i> Personal
+                            Info</a></li>
+                    <li class="dropend">
+                        <a class="dropdown-item dropdown-toggle" href="#" id="securityDropdown"
+                            data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-shield-alt fa-fw me-2"></i>
+                            Security</a>
+                        <ul class="dropdown-menu dropdown-menu-dark profile-menu" aria-labelledby="securityDropdown">
+                            <li><a class="dropdown-item" href="#">Change Password</a></li>
+                            <li><a class="dropdown-item" href="#">View Logins</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <hr class="dropdown-divider">
+                    </li>
+                    <li><a class="dropdown-item" href="#"><i class="fas fa-sign-out-alt fa-fw me-2"></i> Logout</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="container-fluid flex-grow-1 p-4">
+            <h1 class="mb-4"><i class="fas fa-envelope text-primary me-2"></i> Inbox (Contact Messages)</h1>
+
+            <div class="card custom-card">
+                <div class="card-header custom-card-header d-flex justify-content-between align-items-center">
+                    Message List
+                    <span class="badge bg-primary text-dark">3 New Messages</span>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-dark-custom table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Status</th>
+                                    <th>Name</th>
+                                    <th>Subject / Snippet</th>
+                                    <th>Received</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="unread"
+                                    onclick="showCustomAlert('New Project Inquiry', 'Hi Admin, I saw your work on the E-Commerce platform and would like to discuss a new similar project. Please contact me soon!')">
+                                    <td>5</td>
+                                    <td><i class="fas fa-circle text-primary" title="Unread"></i></td>
+                                    <td>Jane Doe</td>
+                                    <td>New Project Inquiry...</td>
+                                    <td>5 min ago</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-success me-1" title="Mark as Read"><i
+                                                class="fas fa-check"></i></button>
+                                        <button class="btn btn-sm btn-danger"><i class="fas fa-trash-alt"></i></button>
+                                    </td>
+                                </tr>
+                                <tr class="unread"
+                                    onclick="showCustomAlert('Collaboration Request', 'I am looking for a partner for a PHP/Laravel project. Your profile seems like a great fit!')">
+                                    <td>4</td>
+                                    <td><i class="fas fa-circle text-primary" title="Unread"></i></td>
+                                    <td>Mark Smith</td>
+                                    <td>Collaboration Request...</td>
+                                    <td>1 hour ago</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-success me-1"><i
+                                                class="fas fa-check"></i></button>
+                                        <button class="btn btn-sm btn-danger"><i class="fas fa-trash-alt"></i></button>
+                                    </td>
+                                </tr>
+                                <tr class="unread"
+                                    onclick="showCustomAlert('Question about pricing', 'Could you send me an estimate for a small informational website?')">
+                                    <td>3</td>
+                                    <td><i class="fas fa-circle text-primary" title="Unread"></i></td>
+                                    <td>Alex Chen</td>
+                                    <td>Question about pricing...</td>
+                                    <td>Yesterday</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-success me-1"><i
+                                                class="fas fa-check"></i></button>
+                                        <button class="btn btn-sm btn-danger"><i class="fas fa-trash-alt"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td><i class="far fa-circle text-muted" title="Read"></i></td>
+                                    <td>Sarah Connor</td>
+                                    <td>Re: My Previous Inquiry...</td>
+                                    <td>2 days ago</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-warning me-1" title="View Details"><i
+                                                class="fas fa-eye"></i></button>
+                                        <button class="btn btn-sm btn-danger"><i class="fas fa-trash-alt"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>1</td>
+                                    <td><i class="far fa-circle text-muted" title="Read"></i></td>
+                                    <td>John Wick</td>
+                                    <td>Test message 1</td>
+                                    <td>1 week ago</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-warning me-1"><i class="fas fa-eye"></i></button>
+                                        <button class="btn btn-sm btn-danger"><i class="fas fa-trash-alt"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer mt-auto">
+            &copy; 2025 Portfolio CMS. Developed with <span class="text-primary">PHP & Love</span>.
+        </footer>
+    </main>
+
+    <div class="modal fade" id="customAlertModal" tabindex="-1" aria-labelledby="customAlertTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content custom-modal-content">
+                <div class="modal-header custom-modal-header">
+                    <h5 class="modal-title custom-modal-title" id="customAlertTitle">Alert</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="customAlertBody">
+                    This is the custom alert message body.
+                </div>
+                <div class="modal-footer custom-modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

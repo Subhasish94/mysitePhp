@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Edit Section - CMS</title>
+<style>
+  body { font-family: Arial; padding: 20px; }
+  label { display: block; margin-top: 10px; font-weight: bold; }
+  input[type="text"], select, textarea { width: 100%; padding: 6px; margin-top: 5px; }
+  button { margin-top: 10px; padding: 6px 12px; }
+  .field-item { background: #FF9800; color: white; padding: 6px; margin: 5px 0; border-radius: 4px; }
+  a.button { background: red; color: white; padding: 4px 8px; text-decoration: none; border-radius: 3px; margin-left: 10px; }
+</style>
+</head>
+<body>
+<h2>Edit Section - Hero</h2>
+
+<form>
+  <label>Section ID</label>
+  <input type="text" value="1" readonly>
+  <label>Section Type</label>
+  <select>
+    <option selected>Hero</option>
+    <option>Gallery</option>
+    <option>ContentBlock</option>
+  </select>
+  <label>Position / Order</label>
+  <input type="number" value="1">
+  <label>Settings / Options</label>
+  <textarea rows="2"></textarea>
+  <button type="submit">Save Section</button>
+</form>
+
+<div class="fields-list">
+  <h3>Fields</h3>
+  <div class="field-item">
+    Headline (Text)
+    <a class="button" href="field_edit.html?id=1">Edit</a>
+  </div>
+  <div class="field-item">
+    Hero Image (Image)
+    <a class="button" href="field_edit.html?id=2">Edit</a>
+  </div>
+  <button onclick="alert('Add Field clicked')">Add Field</button>
+</div>
+</body>
+</html>

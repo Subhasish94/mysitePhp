@@ -1,0 +1,243 @@
++--------------------+
+|      routes        |
+|--------------------|
+| id (PK)            |
+| url_path           |  <-- e.g., /home, /contact
+| page_id (FK)       |  <-- links to pages.id
+| method             |  <-- GET, POST (optional)
+| middleware/options |
++--------------------+
+          |
+          | 1-to-1
+          v
++--------------------+
+|       pages        |
+|--------------------|
+| id (PK)            |
+| title              |
+| slug               |
+| template           |  <-- defines layout
+| meta_title         |
+| meta_description   |
+| meta_keywords      |
++--------------------+
+          |
+          | 1-to-many
+          v
++--------------------+
+|      sections      |
+|--------------------|
+| id (PK)            |
+| page_id (FK)       |
+| section_type       |  <-- Hero, Gallery, Form+Map
+| position/order     |
+| settings/options   |
++--------------------+
+          |
+          | 1-to-many
+          v
++--------------------+
+|       fields       |
+|--------------------|
+| id (PK)            |
+| section_id (FK)    |
+| field_type         |  <-- text, image, richtext, video, map, form
+| field_name         |  <-- Headline, Image1, MapEmbed, ContactForm
+| field_value        |  <-- actual content / file path / embed code
+| is_required        |
+| validation_rules   |
++--------------------+
+
+
+
+
+
+1️⃣ Routes Table
+| Field Name         | Type    | Description                             |
+| ------------------ | ------- | --------------------------------------- |
+| id                 | PK      | Primary key                             |
+| url_path           | VARCHAR | URL of the page (e.g., /home, /contact) |
+| page_id            | FK      | References `pages.id`                   |
+| method             | VARCHAR | HTTP method (GET, POST)                 |
+| middleware/options | TEXT    | Any middleware or options for the route |
+
+2️⃣ Pages Table
+
+| Field Name       | Type    | Description            |
+| ---------------- | ------- | ---------------------- |
+| id               | PK      | Primary key            |
+| title            | VARCHAR | Page title             |
+| slug             | VARCHAR | URL-friendly name      |
+| template         | VARCHAR | Determines page layout |
+| meta_title       | VARCHAR | SEO meta title         |
+| meta_description | TEXT    | SEO meta description   |
+| meta_keywords    | TEXT    | SEO meta keywords      |
+
+3️⃣ Sections Table
+
+| Field Name       | Type      | Description                               |
+| ---------------- | --------- | ----------------------------------------- |
+| id               | PK        | Primary key                               |
+| page_id          | FK        | References `pages.id`                     |
+| section_type     | VARCHAR   | Type of section (Hero, Gallery, Form+Map) |
+| position/order   | INT       | Order of section on page                  |
+| settings/options | JSON/TEXT | Section-specific settings                 |
+
+
+
+4️⃣ Fields Table
+
+| Field Name       | Type    | Description                                       |
+| ---------------- | ------- | ------------------------------------------------- |
+| id               | PK      | Primary key                                       |
+| section_id       | FK      | References `sections.id`                          |
+| field_type       | VARCHAR | Type of field (Text, Image, Rich Text, Map, Form) |
+| field_name       | VARCHAR | Name of the field (e.g., Headline, Hero Image)    |
+| field_value      | TEXT    | Actual content or file path                       |
+| is_required      | BOOLEAN | Whether the field is mandatory                    |
+| validation_rules | TEXT    | Validation rules (e.g., max length)               |
+
+Relationships
+
+Routes → Pages: 1-to-1 (each route points to a page)
+
+Pages → Sections: 1-to-many (a page can have multiple sections)
+
+Sections → Fields: 1-to-many (a section can have multiple fields)
+
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+
+1️⃣ Routes Table (example)
+
+| id | url_path | page_id | method | middleware/options |
+| -- | -------- | ------- | ------ | ------------------ |
+| 1  | /home    | 1       | GET    | none               |
+| 2  | /contact | 2       | GET    | auth_required      |
+| 3  | /contact | 2       | POST   | auth_required      |
+
+2️⃣ Pages Table (example)
+
+| id | title   | slug    | template | meta_title | meta_description        | meta_keywords |
+| -- | ------- | ------- | -------- | ---------- | ----------------------- | ------------- |
+| 1  | Home    | home    | main     | Home Page  | Welcome to our homepage | home, main    |
+| 2  | Contact | contact | contact  | Contact Us | Contact our team        | contact, form |
+
+3️⃣ Sections Table (example)
+
+| id | page_id | section_type    | position/order | settings/options            |
+| -- | ------- | --------------- | -------------- | --------------------------- |
+| 1  | 1       | Hero            | 1              | {"background":"image1.jpg"} |
+| 2  | 1       | Features        | 2              | {"columns":3}               |
+| 3  | 2       | Contact Section | 1              | {"show_map":true}           |
+
+4️⃣ Fields Table (example)
+
+| id | section_id | field_type | field_name   | field_value                                             | is_required | validation_rules |
+| -- | ---------- | ---------- | ------------ | ------------------------------------------------------- | ----------- | ---------------- |
+| 1  | 1          | Text       | Headline     | Welcome to Our Website                                  | true        | max:255          |
+| 2  | 1          | Image      | Hero Image   | /images/hero.jpg                                        | false       |                  |
+| 3  | 2          | Text       | Feature 1    | Fast Performance                                        | true        | max:100          |
+| 4  | 3          | Form       | Contact Form | {"fields":["Name","Email","Msg"]}                       | true        | required         |
+| 5  | 3          | Map        | Map Embed    | [https://maps.google.com/](https://maps.google.com/)... | false       |                  |
+| 6  | 3          | Text       | Address      | 123 Main Street                                         | false       | max:255          |
+
+
+
+Routes
+ /contact (GET, POST)
+     |
+     v
+Pages
+ Contact Page (id=2)
+     |
+     v
+Sections
+ Contact Section (id=3)
+     |
+     v
+Fields
+ - Contact Form
+ - Map Embed
+ - Address
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+✅ (2) Multiple Sections (Hero, Gallery, Contact Section)
+
+Sections Table
+
+| id | page_id | type     | order | options           |
+| -- | ------- | -------- | ----- | ----------------- |
+| 1  | 2       | Hero     | 1     | {"bg":"hero.jpg"} |
+| 2  | 2       | Form+Map | 2     | {"map":true}      |
+| 3  | 2       | Gallery  | 3     | {"cols":3}        |
+
+Fields Table
+
+| id | section_id | field_name     | field_type | value                   |
+| -- | ---------- | -------------- | ---------- | ----------------------- |
+| 1  | 1          | Hero Title     | text       | "Contact Us"            |
+| 2  | 1          | Hero Image     | image      | hero.jpg                |
+| 3  | 2          | Contact Form   | form       | {"name","email","msg"}  |
+| 4  | 2          | Map Embed      | map        | iframe...               |
+| 5  | 3          | Gallery Images | image[]    | ["img1.jpg","img2.jpg"] |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+CREATE TABLE routes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    url_path VARCHAR(255) NOT NULL,
+    page_id INT NOT NULL,
+    method VARCHAR(20) DEFAULT 'GET',
+    middleware TEXT,
+    FOREIGN KEY (page_id) REFERENCES pages(id)
+);
+
+CREATE TABLE pages (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    slug VARCHAR(255) UNIQUE NOT NULL,
+    template VARCHAR(100) NOT NULL,
+    meta_title VARCHAR(255),
+    meta_description TEXT,
+    meta_keywords TEXT
+);
+
+CREATE TABLE sections (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    page_id INT NOT NULL,
+    section_type VARCHAR(100) NOT NULL,
+    position INT DEFAULT 1,
+    settings JSON,
+    FOREIGN KEY (page_id) REFERENCES pages(id)
+);
+
+CREATE TABLE fields (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    section_id INT NOT NULL,
+    field_type VARCHAR(50) NOT NULL,
+    field_name VARCHAR(100) NOT NULL,
+    field_value TEXT,
+    is_required BOOLEAN DEFAULT FALSE,
+    validation_rules TEXT,
+    FOREIGN KEY (section_id) REFERENCES sections(id)
+);
+
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->

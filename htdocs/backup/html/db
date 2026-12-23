@@ -1,0 +1,159 @@
+-- 1. DATABASE CREATION
+--------------------------------------------------------------------------------
+
+CREATE DATABASE IF NOT EXISTS portfolio_cms;
+
+USE portfolio_cms;
+
+-- 2. USERS AND AUTHORIZATION TABLES
+--------------------------------------------------------------------------------
+
+-- 2.1 Roles Table (Defines types of users)
+CREATE TABLE roles (
+    role_id INT AUTO_INCREMENT PRIMARY KEY,
+    role_name VARCHAR(50) NOT NULL UNIQUE COMMENT 'e.g., Admin, Editor, Reviewer'
+);
+
+-- 2.2 Permissions Table (Defines specific actions)
+CREATE TABLE permissions (
+    permission_id INT AUTO_INCREMENT PRIMARY KEY,
+    permission_name VARCHAR(100) NOT NULL UNIQUE COMMENT 'e.g., CREATE_PROJECTS, EDIT_SETTINGS, DELETE_USERS'
+);
+
+-- 2.3 Role_Permissions Junction Table (Links roles to permissions)
+CREATE TABLE role_permissions (
+    role_id INT,
+    permission_id INT,
+    PRIMARY KEY (role_id, permission_id),
+    FOREIGN KEY (role_id) REFERENCES roles(role_id) ON DELETE CASCADE,
+    FOREIGN KEY (permission_id) REFERENCES permissions(permission_id) ON DELETE CASCADE
+);
+
+-- 2.4 Users Table (Stores user login data)
+CREATE TABLE users (
+    user_id INT AUTO_INCREMENT PRIMARY KEY,
+    role_id INT NOT NULL,
+    full_name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL COMMENT 'Store securely hashed passwords (e.g., using PHP password_hash)',
+    is_active BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (role_id) REFERENCES roles(role_id)
+);
+
+-- 3. CONTENT MANAGEMENT TABLES
+--------------------------------------------------------------------------------
+
+-- 3.1 Projects Table (Main portfolio content)
+CREATE TABLE projects (
+    project_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL COMMENT 'Foreign key to the user who created/edited the project',
+    title VARCHAR(255) NOT NULL,
+    slug VARCHAR(255) NOT NULL UNIQUE,
+    category VARCHAR(50) NOT NULL,
+    short_description VARCHAR(500),
+    full_content TEXT,
+    live_url VARCHAR(255),
+    repo_url VARCHAR(255),
+    status ENUM('draft', 'pending_review', 'published') NOT NULL DEFAULT 'draft',
+    featured_image_path VARCHAR(255) COMMENT 'Path to the main image in the media library',
+    publish_date DATE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+);
+
+-- 3.2 Skills Table (Manages proficiencies)
+CREATE TABLE skills (
+    skill_id INT AUTO_INCREMENT PRIMARY KEY,
+    skill_name VARCHAR(100) NOT NULL UNIQUE,
+    category VARCHAR(50) NOT NULL COMMENT 'e.g., Frontend, Backend, Database',
+    proficiency TINYINT NOT NULL COMMENT 'Percentage from 0 to 100',
+    display_order INT DEFAULT 0
+);
+
+-- 3.3 Project_Skills Junction Table (Links projects to the technologies used)
+CREATE TABLE project_skills (
+    project_id INT,
+    skill_id INT,
+    PRIMARY KEY (project_id, skill_id),
+    FOREIGN KEY (project_id) REFERENCES projects(project_id) ON DELETE CASCADE,
+    FOREIGN KEY (skill_id) REFERENCES skills(skill_id) ON DELETE CASCADE
+);
+
+-- 4. AUXILIARY AND SETTINGS TABLES
+--------------------------------------------------------------------------------
+
+-- 4.1 Media Table (Stores file paths and details for media.html)
+CREATE TABLE media (
+    media_id INT AUTO_INCREMENT PRIMARY KEY,
+    file_name VARCHAR(255) NOT NULL,
+    file_path VARCHAR(255) NOT NULL UNIQUE,
+    file_type VARCHAR(50) NOT NULL COMMENT 'e.g., image/jpeg, application/pdf',
+    file_size_bytes INT,
+    uploaded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 4.2 Messages Table (Stores contact form submissions from messages.html)
+CREATE TABLE messages (
+    message_id INT AUTO_INCREMENT PRIMARY KEY,
+    sender_name VARCHAR(100) NOT NULL,
+    sender_email VARCHAR(100) NOT NULL,
+    subject VARCHAR(255),
+    message_content TEXT NOT NULL,
+    is_read BOOLEAN DEFAULT FALSE,
+    received_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 4.3 Settings Table (Stores site-wide configuration from settings.html)
+CREATE TABLE settings (
+    setting_key VARCHAR(100) PRIMARY KEY COMMENT 'e.g., site_title, admin_email, footer_text',
+    setting_value TEXT
+);
+
+
+-- 5. INITIAL DATA INSERTION (SEEDING)
+--------------------------------------------------------------------------------
+
+-- 5.1 Insert Default Roles
+INSERT INTO roles (role_name) VALUES
+('Super Admin'),
+('Editor'),
+('Reviewer');
+
+-- 5.2 Insert Default Permissions
+INSERT INTO permissions (permission_name) VALUES
+('VIEW_DASHBOARD'),
+('MANAGE_PROJECTS'),
+('PUBLISH_PROJECTS'),
+('MANAGE_SKILLS'),
+('MANAGE_MEDIA'),
+('VIEW_MESSAGES'),
+('MANAGE_SETTINGS'),
+('MANAGE_USERS');
+
+-- 5.3 Assign Permissions to Roles (Admin gets all, Editor gets most content, Reviewer gets view/publish only)
+-- Super Admin (Role ID 1) gets all 8 permissions
+INSERT INTO role_permissions (role_id, permission_id)
+SELECT 1, permission_id FROM permissions;
+
+-- Editor (Role ID 2) gets 1-6 (VIEW_DASHBOARD to VIEW_MESSAGES)
+INSERT INTO role_permissions (role_id, permission_id)
+SELECT 2, permission_id FROM permissions WHERE permission_id BETWEEN 1 AND 6;
+
+-- Reviewer (Role ID 3) gets basic view access (1, 3, 6)
+INSERT INTO role_permissions (role_id, permission_id) VALUES
+(3, 1), -- VIEW_DASHBOARD
+(3, 3), -- PUBLISH_PROJECTS
+(3, 6); -- VIEW_MESSAGES
+
+-- 5.4 Insert Initial Admin User
+-- IMPORTANT: Replace 'hashed_password_here' with the result of PHP's password_hash() function in your actual application.
+INSERT INTO users (role_id, full_name, email, password_hash) VALUES
+(1, 'Super Admin', 'admin@cms.com', 'hashed_password_here'); 
+
+-- 5.5 Insert Initial Site Settings
+INSERT INTO settings (setting_key, setting_value) VALUES
+('site_title', 'My Developer Portfolio'),
+('admin_email', 'admin@portfolio.com'),
+('footer_text', '© 2025 Portfolio CMS. All Rights Reserved.');

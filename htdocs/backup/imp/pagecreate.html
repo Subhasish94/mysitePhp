@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CMS Backend Editor</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+
+        h2,
+        h3 {
+            color: #333;
+        }
+
+        form {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 1000px;
+            margin: auto;
+            box-shadow: 2px 2px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+
+        input[type="number"] {
+            width: 100px;
+        }
+
+        input[type="checkbox"] {
+            margin-right: 8px;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            background: #4CAF50;
+            color: white;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        .section,
+        .field {
+            background: #2196F3;
+            color: white;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 4px;
+        }
+
+        .field {
+            background: #FF9800;
+        }
+
+        .remove-btn {
+            background: red;
+            padding: 2px 6px;
+            margin-left: 5px;
+            cursor: pointer;
+        }
+
+        .fieldsContainer,
+        .sectionsContainer {
+            margin-left: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>CMS Backend Editor - Page</h2>
+
+    <form id="cmsForm">
+        <!-- Page Table Fields -->
+        <h3>Page Info</h3>
+        <label>ID (PK)</label>
+        <input type="text" name="page_id" value="1" readonly>
+
+        <label>Title</label>
+        <input type="text" name="page_title" value="Home" required>
+
+        <label>Slug</label>
+        <input type="text" name="page_slug" value="home" required>
+
+        <label>Template</label>
+        <select name="page_template">
+            <option value="main" selected>Main</option>
+            <option value="landing">Landing</option>
+            <option value="about">About</option>
+        </select>
+
+        <hr>
+        <!-- Sections -->
+        <h3>Sections</h3>
+        <div id="sectionsContainer" class="sectionsContainer"></div>
+        <button type="button" onclick="addSection()">Add Section</button>
+
+        <button type="submit">Save Page</button>
+    </form>
+
+    <script>
+        let sectionCounter = 0;
+        let fieldCounter = 0;
+
+        // Add Section
+        function addSection() {
+            sectionCounter++;
+            const container = document.getElementById('sectionsContainer');
+
+            const sectionDiv = document.createElement('div');
+            sectionDiv.className = 'section';
+
+            sectionDiv.innerHTML = `
+    <h4>Section ${sectionCounter}</h4>
+    <button type="button" class="remove-btn" onclick="removeElement(this)">Remove Section</button>
+    <label>Section ID (PK)</label>
+    <input type="text" name="section_id_${sectionCounter}" value="${sectionCounter}" readonly>
+    <label>Page ID (FK)</label>
+    <input type="text" name="section_page_id_${sectionCounter}" value="1" readonly>
+    <label>Section Type</label>
+    <select name="section_type_${sectionCounter}">
+      <option value="hero">Hero</option>
+      <option value="gallery">Gallery</option>
+      <option value="content">ContentBlock</option>
+    </select>
+    <label>Position / Order</label>
+    <input type="number" name="section_position_${sectionCounter}" value="${sectionCounter}">
+    <label>Settings / Options</label>
+    <textarea name="section_settings_${sectionCounter}" rows="2"></textarea>
+
+    <h5>Fields</h5>
+    <div class="fieldsContainer" id="fieldsContainer_${sectionCounter}"></div>
+    <button type="button" onclick="addField(${sectionCounter})">Add Field</button>
+  `;
+
+            container.appendChild(sectionDiv);
+        }
+
+        // Add Field
+        function addField(sectionId) {
+            fieldCounter++;
+            const fieldsContainer = document.getElementById(`fieldsContainer_${sectionId}`);
+
+            const fieldDiv = document.createElement('div');
+            fieldDiv.className = 'field';
+
+            fieldDiv.innerHTML = `
+    <strong>Field ${fieldCounter}</strong>
+    <button type="button" class="remove-btn" onclick="removeElement(this)">Remove Field</button>
+    <label>Field ID (PK)</label>
+    <input type="text" name="field_id_${fieldCounter}" value="${fieldCounter}" readonly>
+    <label>Section ID (FK)</label>
+    <input type="text" name="field_section_id_${fieldCounter}" value="${sectionId}" readonly>
+    <label>Field Type</label>
+    <select name="field_type_${fieldCounter}">
+      <option value="text">Text</option>
+      <option value="image">Image</option>
+      <option value="richtext">Rich Text</option>
+      <option value="video">Video</option>
+    </select>
+    <label>Field Name</label>
+    <input type="text" name="field_name_${fieldCounter}" placeholder="Headline / Image1 / Paragraph1">
+    <label>Field Value</label>
+    <input type="text" name="field_value_${fieldCounter}" placeholder="Content or path">
+    <label><input type="checkbox" name="field_required_${fieldCounter}"> Required</label>
+    <label>Validation Rules</label>
+    <input type="text" name="field_validation_${fieldCounter}" placeholder="e.g., max:255, regex:...">
+  `;
+
+            fieldsContainer.appendChild(fieldDiv);
+        }
+
+        // Remove Section or Field
+        function removeElement(btn) {
+            btn.parentNode.remove();
+        }
+
+        // Mock Form Submission
+        document.getElementById('cmsForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('Page, Sections, and Fields saved! (Backend submission simulated)');
+        });
+    </script>
+
+</body>
+
+</html>

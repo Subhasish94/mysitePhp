@@ -1,0 +1,351 @@
+/* Custom CSS Variables */
+:root {
+    --primary: #00ffff;
+    --primary-dark: #00cccc;
+    --dark-bg: #1a1a1a;
+    --dark-card: #2d2d2d;
+    --dark-border: #444;
+    --text-light: #fff;
+    --text-muted: #888;
+    --success: #28a745;
+    --danger: #dc3545;
+    --warning: #ffc107;
+}
+
+.text-cyan {
+    color: var(--primary) !important;
+}
+
+/* Base Body Styles */
+body {
+    background: var(--dark-bg);
+    color: var(--text-light) !important;
+    /* Ensure main text is light for dark background */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* --- Sidebar Styles --- */
+.sidebar {
+    background: var(--dark-card);
+    border-right: 1px solid var(--dark-border);
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 250px;
+    transition: all 0.3s ease;
+    z-index: 1050;
+    /* Higher Z-index for modals */
+    overflow-y: auto;
+}
+
+.sidebar-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--dark-border);
+    text-align: center;
+}
+
+.sidebar-header h3 {
+    color: var(--primary);
+    font-size: 1.2rem;
+    margin: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* Sidebar collapsed state */
+.sidebar.collapsed {
+    width: 70px;
+    /* Width when collapsed */
+}
+
+.sidebar.collapsed .sidebar-header h3 {
+    opacity: 0;
+    /* Hide text in collapsed header */
+}
+
+.sidebar.collapsed .menu-item span,
+.sidebar.collapsed .submenu-icon {
+    display: none !important;
+    /* Hide text and arrow in collapsed state */
+}
+
+/* Menu Item Styling */
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    color: var(--text-light);
+    text-decoration: none;
+    border-left: 5px solid transparent;
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
+    white-space: nowrap;
+}
+
+.menu-item i {
+    margin-right: 15px;
+    width: 20px;
+    text-align: center;
+}
+
+.menu-item:hover,
+.menu-item.active {
+    background: rgba(0, 255, 255, 0.1);
+    color: var(--primary);
+    border-left-color: var(--primary);
+}
+
+/* Submenu Styling */
+.submenu {
+    background: #232323;
+    padding: 0;
+}
+
+.submenu .menu-item {
+    padding-left: 45px;
+    font-size: 0.9rem;
+}
+
+/* --- Main Content and Layout --- */
+.main-container {
+    padding-left: 250px;
+    /* Matches sidebar width */
+    transition: padding-left 0.3s ease;
+    padding-bottom: 60px;
+}
+
+.main-container.shifted {
+    padding-left: 70px;
+    /* Matches collapsed sidebar width */
+}
+
+/* Mobile: Collapse sidebar by default and shift main content */
+@media (max-width: 991.98px) {
+    .sidebar:not(.open) {
+        width: 0;
+        transform: translateX(-100%);
+        border-right: none;
+    }
+
+    .sidebar.open {
+        width: 250px;
+        transform: translateX(0);
+        box-shadow: 2px 0 5px rgba(0, 0, 0, 0.5);
+    }
+
+    .main-container {
+        padding-left: 0 !important;
+        /* No padding on mobile */
+    }
+
+    .main-container.shifted {
+        padding-left: 0 !important;
+    }
+}
+
+
+/* --- Navbar Styles --- */
+.custom-navbar {
+    background: var(--dark-card);
+    height: 60px;
+    border-bottom: 1px solid var(--dark-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.toggle-btn {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* Profile Dropdown Styling */
+.profile-btn {
+    display: flex;
+    align-items: center;
+    color: var(--text-light);
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.profile-btn:hover {
+    background: rgba(0, 255, 255, 0.1);
+    color: var(--primary);
+}
+
+.profile-img {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 10px;
+    border: 2px solid var(--primary);
+}
+
+/* Customizing Bootstrap Dropdown */
+.profile-menu.dropdown-menu {
+    background: var(--dark-card);
+    border: 1px solid var(--dark-border);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+.profile-menu .dropdown-item {
+    color: var(--text-light);
+}
+
+.profile-menu .dropdown-item:hover,
+.profile-menu .dropdown-item:active {
+    background: rgba(0, 255, 255, 0.1);
+    color: var(--primary);
+}
+
+/* --- Card and Component Overrides --- */
+.custom-card {
+    background-color: var(--dark-card);
+    border: 1px solid var(--dark-border);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.custom-card-header {
+    font-size: 1.1rem;
+    border-bottom: 1px solid var(--dark-border);
+    padding: 10px 20px;
+    color: var(--primary);
+}
+
+/* Form Focus Styles */
+.form-control,
+.form-select,
+.form-textarea {
+    background-color: var(--dark-bg);
+    border: 1px solid var(--dark-border);
+    color: var(--text-light);
+    resize: none;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-textarea:focus {
+    background: var(--dark-bg);
+    border-color: var(--primary);
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+    color: var(--text-light);
+}
+
+/* Table Styling for Dark Theme */
+.table-dark-custom {
+    color: var(--text-light);
+    background-color: var(--dark-card);
+    border: 1px solid var(--dark-border);
+}
+
+.table-dark-custom thead th {
+    background-color: #232323;
+    border-bottom: 2px solid var(--primary);
+    color: var(--primary);
+}
+
+.form-control::placeholder,
+.form-select::placeholder,
+.form-textarea::placeholder {
+    color: var(--text-light);
+}
+
+.table-dark-custom tbody tr:hover {
+    background-color: #383838;
+}
+
+.table-dark-custom td,
+.table-dark-custom th {
+    border-color: var(--dark-border);
+}
+
+/* Progress Bar Styles */
+.skill-progress-bar {
+    height: 100%;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    border-radius: 10px;
+    transition: width 0.5s ease;
+    position: relative;
+}
+
+/* Custom Alert/Modal Styles */
+.custom-modal-content {
+    background-color: var(--dark-card);
+    color: var(--text-light);
+    border: 1px solid var(--primary);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+}
+
+.custom-modal-header {
+    border-bottom: 1px solid var(--dark-border);
+}
+
+.custom-modal-title {
+    color: var(--primary);
+}
+
+.custom-modal-footer {
+    border-top: 1px solid var(--dark-border);
+}
+
+/* --- Footer Styles --- */
+.footer {
+    background: var(--dark-card);
+    border-top: 1px solid var(--dark-border);
+    padding: 15px 20px;
+    color: var(--text-muted);
+    text-align: center;
+    font-size: 0.85rem;
+    width: 100%;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 10;
+}
+
+/* Scrollbar Styles (Webkit) */
+.sidebar::-webkit-scrollbar {
+    width: 8px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: rgba(0, 255, 255, 0.4);
+    border-radius: 4px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.custom-tabs .btn-outline-primary {
+    color: var(--primary);
+    border-color: var(--dark-border);
+    background-color: var(--dark-card);
+    transition: all 0.3s;
+}
+
+.custom-tabs .btn-outline-primary:hover {
+    background-color: rgba(0, 255, 255, 0.1);
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.custom-tabs .btn-outline-primary.active {
+    background-color: var(--primary);
+    color: var(--dark-bg);
+    border-color: var(--primary);
+}
+
+.form-check-label {
+    color: var(--text-light);
+    /* Ensure checkbox label is visible */
+}

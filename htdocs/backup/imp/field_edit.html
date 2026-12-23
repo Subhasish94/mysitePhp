@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Edit Field - CMS</title>
+<style>
+  body { font-family: Arial; padding: 20px; }
+  label { display: block; margin-top: 10px; font-weight: bold; }
+  input[type="text"], select, textarea { width: 100%; padding: 6px; margin-top: 5px; }
+  button { margin-top: 10px; padding: 6px 12px; }
+</style>
+</head>
+<body>
+<h2>Edit Field - Headline</h2>
+
+<form>
+  <label>Field ID</label>
+  <input type="text" value="1" readonly>
+  <label>Section ID (FK)</label>
+  <input type="text" value="1" readonly>
+  <label>Field Name</label>
+  <input type="text" value="Headline">
+  <label>Field Type</label>
+  <select>
+    <option selected>Text</option>
+    <option>Image</option>
+    <option>Rich Text</option>
+    <option>Video</option>
+  </select>
+  <label>Field Value</label>
+  <textarea rows="3">Welcome to our website!</textarea>
+  <label><input type="checkbox" checked> Required</label>
+  <label>Validation Rules</label>
+  <input type="text" value="max:255">
+  <button type="submit">Save Field</button>
+</form>
+</body>
+</html>

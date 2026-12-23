@@ -1,0 +1,818 @@
+/* Custom CSS Variables */
+:root {
+    --primary: #00ffff;
+    --primary-dark: #00cccc;
+    --dark-bg: #1a1a1a;
+    --dark-card: #2d2d2d;
+    --dark-border: #444;
+    --text-light: #fff;
+    --text-muted: #888;
+    --success: #28a745;
+    --danger: #dc3545;
+    --warning: #ffc107;
+}
+
+.text-cyan {
+    color: var(--primary) !important;
+}
+
+.btn-cyan {
+    background-color: var(--dark-card);
+    transition: all 0.5s;
+    color: var(--primary-dark) !important;
+    border-color: var(--dark-border);
+
+}
+
+.btn-cyan:hover {
+    border-color: var(--primary-dark);
+}
+
+/* Base Body Styles */
+body {
+    background: var(--dark-bg);
+    color: var(--text-light) !important;
+    /* Ensure main text is light for dark background */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* --- Sidebar Styles --- */
+.sidebar {
+    background: var(--dark-card);
+    border-right: 1px solid var(--dark-border);
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 250px;
+    transition: all 0.3s ease;
+    z-index: 1050;
+    /* Higher Z-index for modals */
+    overflow-y: auto;
+}
+
+.sidebar-logo {
+    max-width: 80px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 10px;
+    padding: 5%;
+    background-color: var(--primary);
+}
+
+.sidebar-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--dark-border);
+    text-align: center;
+}
+
+.sidebar-header h3 {
+    color: var(--primary);
+    font-size: 1.2rem;
+    margin: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* Sidebar collapsed state */
+.sidebar.collapsed {
+    width: 70px;
+    /* Width when collapsed */
+}
+
+.sidebar.collapsed .sidebar-header h3 {
+    opacity: 0;
+    /* Hide text in collapsed header */
+}
+
+.sidebar.collapsed .menu-item span,
+.sidebar.collapsed .submenu-icon {
+    display: none !important;
+    /* Hide text and arrow in collapsed state */
+}
+
+/* Menu Item Styling */
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    color: var(--text-light);
+    text-decoration: none;
+    border-left: 5px solid transparent;
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
+    white-space: nowrap;
+}
+
+.menu-item i {
+    margin-right: 15px;
+    width: 20px;
+    text-align: center;
+}
+
+.menu-item:hover,
+.menu-item.active {
+    background: rgba(0, 255, 255, 0.1);
+    color: var(--primary);
+    border-left-color: var(--primary);
+}
+
+/* Submenu Styling */
+.submenu {
+    background: #232323;
+    padding: 0;
+}
+
+.submenu .menu-item {
+    padding-left: 45px;
+    font-size: 0.9rem;
+}
+
+/* Clock Styling and Animation */
+.clock-display {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: var(--primary);
+    font-family: 'Consolas', monospace;
+    padding: 5px 10px;
+    /* Added margin to separate AM/PM text slightly */
+    margin-right: 5px;
+}
+
+/* Style for the AM/PM indicator */
+.ampm-indicator {
+    font-size: 0.8em;
+    /* Smaller font size for AM/PM */
+    margin-left: 5px;
+    color: var(--primary-dark);
+}
+
+/* Define the blinking animation */
+@keyframes blink-animation {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Apply the animation to the colon class */
+.colon {
+    animation: blink-animation 1s steps(1, start) infinite;
+    color: var(--primary-dark);
+}
+
+/* --- Main Content and Layout --- */
+.main-container {
+    padding-left: 250px;
+    /* Matches sidebar width */
+    transition: padding-left 0.3s ease;
+    padding-bottom: 60px;
+}
+
+.main-container.shifted {
+    padding-left: 70px;
+    /* Matches collapsed sidebar width */
+}
+
+/* Mobile: Collapse sidebar by default and shift main content */
+@media (max-width: 991.98px) {
+    .sidebar:not(.open) {
+        width: 0;
+        transform: translateX(-100%);
+        border-right: none;
+    }
+
+    .sidebar.open {
+        width: 250px;
+        transform: translateX(0);
+        box-shadow: 2px 0 5px rgba(0, 0, 0, 0.5);
+    }
+
+    .main-container {
+        padding-left: 0 !important;
+        /* No padding on mobile */
+    }
+
+    .main-container.shifted {
+        padding-left: 0 !important;
+    }
+}
+
+
+/* --- Navbar Styles --- */
+.custom-navbar {
+    background: var(--dark-card);
+    height: 60px;
+    border-bottom: 1px solid var(--dark-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    position: sticky;
+    right: 0;
+    top: 0;
+    z-index: 99;
+}
+
+.toggle-btn {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* Profile Dropdown Styling */
+.profile-btn {
+    display: flex;
+    align-items: center;
+    color: var(--text-light);
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: background 0.2s;
+    min-width: 142px;
+}
+
+.profile-btn:hover {
+    background: rgba(0, 255, 255, 0.1);
+    color: var(--primary);
+}
+
+.profile-img {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 10px;
+    border: 2px solid var(--primary);
+}
+
+/* Customizing Bootstrap Dropdown */
+.profile-menu.dropdown-menu {
+    background: var(--dark-card);
+    border: 1px solid var(--dark-border);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+.profile-menu .dropdown-item {
+    color: var(--text-light);
+}
+
+.profile-menu .dropdown-item:hover,
+.profile-menu .dropdown-item:active {
+    background: rgba(0, 255, 255, 0.1);
+    color: var(--primary);
+}
+
+/* --- Card and Component Overrides --- */
+.custom-card {
+    background-color: var(--dark-card);
+    border: 1px solid var(--dark-border);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    color: var(--primary);
+}
+
+.custom-card-header {
+    font-size: 1.1rem;
+    border-bottom: 1px solid var(--dark-border);
+    padding: 10px 20px;
+    color: var(--primary);
+}
+
+/* Form Focus Styles */
+.form-control,
+.form-select,
+.form-textarea {
+    background-color: var(--dark-bg);
+    border: 1px solid var(--dark-border);
+    color: var(--text-light);
+    resize: none;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-textarea:focus {
+    background: var(--dark-bg);
+    border-color: var(--primary);
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+    color: var(--text-light);
+}
+
+/* Table Styling for Dark Theme */
+.table-dark-custom {
+    color: var(--text-light);
+    background-color: var(--dark-card);
+    border: 1px solid var(--dark-border);
+}
+
+.table-dark-custom thead th {
+    background-color: #232323;
+    border-bottom: 2px solid var(--primary);
+    color: var(--primary);
+}
+
+.form-control::placeholder,
+.form-select::placeholder,
+.form-textarea::placeholder {
+    color: var(--text-light);
+}
+
+.table-dark-custom tbody tr:hover {
+    background-color: #383838;
+}
+
+.table-dark-custom td,
+.table-dark-custom th {
+    border-color: var(--dark-border);
+}
+
+/* Progress Bar Styles */
+.skill-progress-bar {
+    height: 100%;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    border-radius: 10px;
+    transition: width 0.5s ease;
+    position: relative;
+}
+
+/* Custom Alert/Modal Styles */
+.custom-modal-content {
+    background-color: var(--dark-card);
+    color: var(--text-light);
+    border: 1px solid var(--primary);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+}
+
+.custom-modal-header {
+    border-bottom: 1px solid var(--dark-border);
+}
+
+.custom-modal-title {
+    color: var(--primary);
+}
+
+.custom-modal-footer {
+    border-top: 1px solid var(--dark-border);
+}
+
+
+/* --- Footer Styles --- */
+.footer {
+    background: var(--dark-card);
+    border-top: 1px solid var(--dark-border);
+    padding: 15px 20px;
+    color: var(--text-muted);
+    text-align: center;
+    font-size: 0.85rem;
+    width: 100%;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 10;
+}
+
+/* Scrollbar Styles (Webkit) */
+.sidebar::-webkit-scrollbar {
+    width: 8px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: rgba(0, 255, 255, 0.4);
+    border-radius: 4px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.custom-tabs .btn-outline-primary {
+    color: var(--primary);
+    border-color: var(--dark-border);
+    background-color: var(--dark-card);
+    transition: all 0.3s;
+}
+
+.custom-tabs .btn-outline-primary:hover {
+    background-color: rgba(0, 255, 255, 0.1);
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.custom-tabs .btn-outline-primary.active {
+    background-color: var(--primary);
+    color: var(--dark-bg);
+    border-color: var(--primary);
+}
+
+.form-check-label {
+    color: var(--text-light);
+    /* Ensure checkbox label is visible */
+    cursor: pointer;
+}
+
+/* Styles for the 50x50 image boxes */
+.image-box-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px;
+    border: 1px solid var(--dark-border);
+    border-radius: 4px;
+}
+
+.image-box {
+    width: 50px;
+    height: 50px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    border-radius: 4px;
+    border: 1px solid var(--primary);
+    transition: all 0.2s;
+}
+
+.image-box:hover {
+    opacity: 0.8;
+    border-color: var(--danger);
+}
+
+.image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.add-image-box {
+    background-color: var(--dark-bg);
+    border: 2px dashed var(--primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    color: var(--primary);
+}
+
+/* =================== */
+
+.form-check-input:focus {
+    box-shadow: none;
+}
+
+.form-check-input[type=checkbox] {
+    background-color: var();
+    background-color: transparent;
+    border-color: var(--dark-border);
+    box-shadow: none;
+    border-radius: 50%;
+}
+
+.form-check-input:checked[type=checkbox] {
+    background-image: none;
+    background-color: var(--primary);
+    margin-left: -1.5rem;
+}
+
+#scrollToTopBtn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: var(--dark-bg);
+    color: var(--primary);
+    /* border: none; */
+    border: 1px solid var(--dark-border);
+    border-radius: 5px;
+    padding: 10px;
+    cursor: pointer;
+    display: none;
+    z-index: 99;
+}
+
+body {
+    background:
+        /* Top gradient */
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0)) top,
+        /* Bottom gradient */
+        linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0)) bottom,
+        /* Left gradient */
+        linear-gradient(to right, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0)) left,
+        /* Right gradient */
+        linear-gradient(to left, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0)) right,
+        /* Main pattern */
+        repeating-linear-gradient(-45deg, #000 0 20px, #1f1f1f 0 40px);
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+    background-size: 100% 100px,
+        /* top */
+        100% 100px,
+        /* bottom */
+        10% 100%,
+        /* left */
+        10% 100%,
+        /* right */
+        24px 24px;
+    background-position: top, bottom, left, right, left bottom;
+    /* clip-path: inset(0 round 130px); */
+}
+
+
+
+/* Toggle Container */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 20px;
+}
+
+/* Hide default checkbox */
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* Slider Style */
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--dark-bg);
+    transition: 0.4s;
+    border-radius: 50px;
+}
+
+/* Knob */
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 14px;
+    width: 14px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.4s;
+    border-radius: 50%;
+}
+
+/* Checked State */
+.switch input:checked+.slider {
+    background-color: var(--danger);
+}
+
+.switch input:checked+.slider:before {
+    transform: translateX(28px);
+    /* background-color: red; */
+}
+
+.new_per {
+    /* display: none; */
+}
+
+.note-resizebar,
+.note-modal-footer {
+    display: none;
+}
+
+.editor {
+    font-size: 15px !important;
+}
+
+.note-editor .note-toolbar,
+.note-popover .popover-content {
+    background: rgba(0, 255, 255, 0.1);
+    color: var(--primary);
+    padding: 10px;
+}
+
+.note-editor.note-airframe,
+.note-editor.note-frame,
+.note-editor.note-airframe .note-editing-area .note-editable,
+.note-editor.note-frame .note-editing-area .note-editable {
+    background-color: var(--dark-border);
+    color: var(--text-light);
+}
+
+.note-btn-group {
+    background-color: var(--primary) !important;
+    /* border: 0 !important; */
+}
+
+.note-btn {
+    background-color: transparent;
+}
+
+.note-toolbar .dropdown-toggle::after {
+    display: none !important;
+}
+
+.note-dropdown-menu {
+    max-height: 200px;
+    overflow-y: scroll;
+    overflow-x: hidden;
+
+}
+
+.note-editor .note-toolbar .note-color-all .note-dropdown-menu {
+    min-width: 355px;
+    overflow: auto;
+}
+
+.note-editor .note-editing-area .note-editable table td,
+.note-editor .note-editing-area .note-editable table th {
+    background-color: var(--dark-border);
+}
+
+.note-dropdown-menu.note-table {
+    background-color: rgba(0, 255, 255, 0.1) !important;
+}
+
+
+/* Target Summernote dropdown menu */
+.note-dropdown-menu {
+    max-height: 200px;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    background-color: var(--primary) !important;
+    color: var(--text-light) !important;
+    /* Firefox support */
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary) var(--dark-bg);
+}
+
+.note-modal-header,
+.note-modal-body {
+    background-color: var(--dark-border);
+    color: var(--text-light);
+}
+
+.note-modal-title,
+button.close {
+    color: var(--primary);
+    opacity: 1;
+}
+
+.note-form-label {
+    color: var(--text-light);
+}
+
+/* Chrome, Edge, Safari (WebKit Browsers) */
+.note-dropdown-menu::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.note-editor .note-toolbar .note-color-palette,
+.note-popover .popover-content .note-color-palette {
+    background-color: transparent !important;
+}
+
+.note-dropdown-menu::-webkit-scrollbar-track {
+    background: var(--dark-bg);
+}
+
+.note-dropdown-menu::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 10px;
+}
+
+.note-dropdown-menu::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-dark);
+}
+
+.note-editor .note-toolbar .note-color-all .note-dropdown-menu,
+.note-popover .popover-content .note-color-all .note-dropdown-menu {
+    background-color: var(--dark-border) !important;
+    color: var(--text-light) !important;
+}
+
+/* Extra fallback for older Firefox (rare) */
+@supports not (scrollbar-color: auto) {
+    .note-dropdown-menu {
+        scrollbar-width: thin;
+    }
+}
+
+/* Toolbar color indicator */
+.note-current-color {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid #333;
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);
+    margin-left: 4px;
+}
+
+/* Optional hover effect on dropdown toggle */
+.note-btn.dropdown-toggle:hover .note-current-color {
+    transform: scale(1.2);
+}
+
+.breadcrumb-item+.breadcrumb-item::before {
+    color: var(--text-light);
+}
+
+#userTable tbody tr .form-check-input[type=checkbox]:checked {
+    background: #00ffff;
+    opacity: 0.5;
+    z-index: 0;
+}
+
+#userTable tbody tr label {
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+}
+
+#userTable tbody tr .form-check-input[type=checkbox] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    top: 0;
+    left: 0;
+    border-radius: 0;
+    border: 0;
+    cursor: pointer;
+}
+
+#userTable tbody tr td {
+    position: relative;
+}
+
+#userTable tbody tr td:hover {
+    background-color: #333 !important;
+    cursor: pointer;
+}
+
+#userTable tbody tr td {
+    border: 1px solid #444 !important;
+}
+
+
+.show_section {
+    border: 1px solid #ccc;
+    padding: 8px 15px;
+    display: block;
+    cursor: pointer;
+    position: relative;
+    /* background: #fff; */
+    width: 250px;
+
+}
+
+.section-list {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0 0;
+    position: absolute;
+    left: 0;
+    top: 100%;
+    width: 100%;
+    border: 1px solid #ccc;
+    /* background: #fff; */
+    z-index: 5;
+    max-height: 250px;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.section-list li {
+    padding: 8px 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.section-list li:hover {
+    /* background: #f4f4f4; */
+}
+
+.section-list input {
+    margin-right: 10px;
+}
+
+.all-btn {
+    position: fixed;
+    right: 0;
+    top: 50%;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    row-gap: 5px;
+    z-index: 99;
+
+}

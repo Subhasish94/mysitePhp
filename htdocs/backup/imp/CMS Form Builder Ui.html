@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>CMS Form Builder with Live Preview</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f4f6;
+    margin: 0;
+    padding: 20px;
+}
+h1,h2{margin:0 0 10px 0;}
+.card{
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.08);
+    margin-bottom:20px;
+}
+.input, select, textarea{
+    width:100%;
+    padding:8px;
+    margin:5px 0;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+.btn{
+    padding:8px 12px;
+    background:#2563eb;
+    color:#fff;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    margin-top:10px;
+}
+.btn:hover{background:#1e40af;}
+.section-box{padding:10px;margin-top:10px;border-left:4px solid #2563eb;background:#eef6ff;border-radius:4px;}
+.field-box{padding:10px;margin-top:5px;border-left:4px solid #10b981;background:#e6f4ea;border-radius:4px;}
+#live-preview{background:#f9fafb;padding:15px;border-radius:8px;margin-top:10px;}
+#live-preview h3{margin-top:0;}
+</style>
+</head>
+<body>
+
+<h1>CMS Form Builder (Live Preview)</h1>
+
+<!-- PAGES -->
+<div class="card">
+<h2>Pages</h2>
+<div id="pages-container"></div>
+<input class="input" id="new-page-title" placeholder="New Page Title">
+<button class="btn" onclick="addPage()">+ Add Page</button>
+</div>
+
+<!-- SECTIONS -->
+<div class="card">
+<h2>Sections</h2>
+<div id="sections-container"></div>
+<input class="input" id="new-section-name" placeholder="New Section Name">
+<select id="page-select" class="input"></select>
+<button class="btn" onclick="addSection()">+ Add Section</button>
+</div>
+
+<!-- FIELDS -->
+<div class="card">
+<h2>Fields</h2>
+<div id="fields-container"></div>
+
+<select id="section-select" class="input"></select>
+<input class="input" id="field-name" placeholder="Field Name">
+<select class="input" id="field-type" onchange="renderFieldValueInput()">
+    <option value="text">Text</option>
+    <option value="email">Email</option>
+    <option value="textarea">Textarea</option>
+    <option value="select">Select</option>
+    <option value="checkbox">Checkbox</option>
+</select>
+<div id="field-value-container">
+    <input class="input" id="field-value" placeholder="Default / Options JSON">
+</div>
+<label><input type="checkbox" id="field-required"> Required</label><br>
+<button class="btn" onclick="addField()">+ Add Field</button>
+</div>
+
+<!-- LIVE PREVIEW -->
+<div class="card">
+<h2>Live Form Preview</h2>
+<div id="live-preview">
+<p>No sections or fields yet.</p>
+</div>
+</div>
+
+<script>
+let pages = [];
+let sections = [];
+let fields = [];
+
+// ADD PAGE
+function addPage() {
+    const title = document.getElementById('new-page-title').value.trim();
+    if(!title) return alert('Enter page title');
+    const id = pages.length + 1;
+    pages.push({id, title});
+    renderPages();
+    renderPageSelect();
+    document.getElementById('new-page-title').value = '';
+    updateLivePreview();
+}
+
+// ADD SECTION
+function addSection() {
+    const name = document.getElementById('new-section-name').value.trim();
+    const pageId = parseInt(document.getElementById('page-select').value);
+    if(!name || !pageId) return alert('Select page and enter section name');
+    const id = sections.length + 1;
+    sections.push({id, pageId, section_type: name});
+    renderSections();
+    renderSectionSelect();
+    document.getElementById('new-section-name').value = '';
+    updateLivePreview();
+}
+
+// ADD FIELD
+function addField() {
+    const sectionId = parseInt(document.getElementById('section-select').value);
+    const name = document.getElementById('field-name').value.trim();
+    const type = document.getElementById('field-type').value;
+    const value = document.getElementById('field-value').value.trim();
+    const required = document.getElementById('field-required').checked;
+
+    if(!sectionId || !name || !type) return alert('Fill all required info');
+
+    const id = fields.length + 1;
+    fields.push({id, sectionId, field_name:name, field_type:type, field_value:value, is_required: required});
+    renderFields();
+    document.getElementById('field-name').value = '';
+    document.getElementById('field-value').value = '';
+    document.getElementById('field-required').checked = false;
+    updateLivePreview();
+}
+
+// RENDER FUNCTIONS
+function renderPages(){
+    const container = document.getElementById('pages-container'); container.innerHTML = '';
+    pages.forEach(p => {
+        const div = document.createElement('div');
+        div.className='section-box'; div.innerText=`${p.title} (ID:${p.id})`;
+        container.appendChild(div);
+    });
+}
+function renderSections(){
+    const container = document.getElementById('sections-container'); container.innerHTML='';
+    sections.forEach(s=>{
+        const page = pages.find(p=>p.id===s.pageId);
+        const div=document.createElement('div');
+        div.className='section-box';
+        div.innerText=`${s.section_type} (Section ID:${s.id}, Page:${page ? page.title : ''})`;
+        container.appendChild(div);
+    });
+}
+function renderFields(){
+    const container=document.getElementById('fields-container'); container.innerHTML='';
+    fields.forEach(f=>{
+        const section=sections.find(s=>s.id===f.sectionId);
+        const div=document.createElement('div');
+        div.className='field-box';
+        div.innerHTML=`<strong>${f.field_name}</strong> (${f.field_type})<br>Section: ${section?section.section_type:''}<br>Value: ${f.field_value}<br>Required: ${f.is_required?'Yes':'No'}`;
+        container.appendChild(div);
+    });
+}
+function renderPageSelect(){
+    const select=document.getElementById('page-select'); select.innerHTML='<option value="">Select Page</option>';
+    pages.forEach(p=>{const opt=document.createElement('option'); opt.value=p.id; opt.innerText=p.title; select.appendChild(opt);});
+}
+function renderSectionSelect(){
+    const select=document.getElementById('section-select'); select.innerHTML='<option value="">Select Section</option>';
+    sections.forEach(s=>{const opt=document.createElement('option'); opt.value=s.id; opt.innerText=s.section_type + ' (Page ID:'+s.pageId+')'; select.appendChild(opt);});
+}
+function renderFieldValueInput(){
+    const type=document.getElementById('field-type').value;
+    const container=document.getElementById('field-value-container');
+    if(type==='select'||type==='checkbox'){
+        container.innerHTML='<input class="input" id="field-value" placeholder=\'["Option1","Option2"]\'>';
+    }else{
+        container.innerHTML='<input class="input" id="field-value" placeholder="Default value">';
+    }
+}
+
+// --- LIVE PREVIEW ---
+function updateLivePreview(){
+    const preview = document.getElementById('live-preview');
+    if(sections.length===0){ preview.innerHTML='<p>No sections or fields yet.</p>'; return;}
+    preview.innerHTML='';
+    sections.forEach(sec=>{
+        const secDiv = document.createElement('div');
+        secDiv.innerHTML=`<h3>${sec.section_type}</h3>`;
+        const secFields = fields.filter(f=>f.sectionId===sec.id);
+        secFields.forEach(f=>{
+            let input='';
+            const required=f.is_required?'required':'';
+            if(f.field_type==='text'||f.field_type==='email'){
+                input=`<input type="${f.field_type}" placeholder="${f.field_name}" ${required} style="width:100%;margin:5px 0;padding:8px;">`;
+            }else if(f.field_type==='textarea'){
+                input=`<textarea placeholder="${f.field_name}" ${required} style="width:100%;margin:5px 0;padding:8px;"></textarea>`;
+            }else if(f.field_type==='select'){
+                try{ const options=JSON.parse(f.field_value); input=`<select ${required} style="width:100%;margin:5px 0;padding:8px;">${options.map(o=>`<option>${o}</option>`).join('')}</select>`;}
+                catch(e){input=`<p style="color:red;">Invalid JSON for select options</p>`;}
+            }else if(f.field_type==='checkbox'){
+                try{ const options=JSON.parse(f.field_value); input=options.map(o=>`<label><input type="checkbox" ${required}> ${o}</label><br>`).join('');}
+                catch(e){input=`<p style="color:red;">Invalid JSON for checkbox options</p>`;}
+            }
+            const fieldDiv=document.createElement('div');
+            fieldDiv.innerHTML=input; secDiv.appendChild(fieldDiv);
+        });
+        preview.appendChild(secDiv);
+    });
+}
+
+</script>
+
+</body>
+</html>
